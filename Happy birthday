@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <!-- 
+        =======================================================================
+        PROJECT: ARSH BIRTHDAY GREETING (ULTIMATE EDITION)
+        DEVELOPER: MAMU FARUK
+        =======================================================================
+    -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>শুভ জন্মদিন, আরশ! | বিশেষ সারপ্রাইজ</title>
+    
+    <!-- ================= SOCIAL META TAGS ================= -->
+    <meta property="og:title" content="শুভ জন্মদিন, আরশ! 🎉">
+    <meta property="og:description" content="আরশের জন্য মামুর ভালোবাসায় ভরা জন্মদিনের সারপ্রাইজ 🎉❤️ ক্লিক করে দেখো!">
+    <meta property="og:image" content="https://i.ibb.co.com/6crJxGMy/2.jpg">
+    <meta property="og:type" content="website">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="শুভ জন্মদিন, আরশ! 🎉">
+    <meta name="twitter:description" content="আরশের জন্য মামুর ভালোবাসায় ভরা জন্মদিনের সারপ্রাইজ 🎉❤️">
+    <meta name="twitter:image" content="https://i.ibb.co.com/6crJxGMy/2.jpg">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Libraries (GSAP + Confetti + Html2Canvas) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <style>
+        /* 
+         * ==========================================
+         * PREMIUM THEME & VARIABLES
+         * ==========================================
+         */
+        :root {
+            --primary: #ff3385;       /* Vibrant Pink */
+            --primary-glow: #ff80b3;  /* Soft Glow Pink */
+            --gold: #ffcc00;          /* Royal Gold */
+            --bg-gradient: linear-gradient(135deg, #fff5f8 0%, #ffe6f0 50%, #fff0f5 100%);
+            --text-main: #2c1a25;
+            --text-light: #7a5c6b;
+            --glass: rgba(255, 255, 255, 0.75);
+            --glass-border: rgba(255, 255, 255, 0.9);
+            --radius: 24px;
+            --shadow: 0 10px 40px rgba(255, 51, 133, 0.15);
+            --font-main: 'Noto Sans Bengali', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        
+        body {
+            font-family: var(--font-main);
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* --- BACKGROUND FLOATING ELEMENTS --- */
+        #floating-container {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: -1; overflow: hidden;
+        }
+        .float-item {
+            position: absolute; opacity: 0.6;
+            animation: floatUp linear infinite;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) rotate(0deg) scale(0.8); opacity: 0; }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.7; }
+            100% { transform: translateY(-10vh) rotate(360deg) scale(1); opacity: 0; }
+        }
+
+        /* --- UI COMPONENTS --- */
+        .container { max-width: 800px; margin: 0 auto; padding: 20px; padding-bottom: 140px; }
+        
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            border: 2px solid white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 30px; margin-bottom: 30px;
+            position: relative; overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(255, 51, 133, 0.25);
+            border-color: var(--primary-glow);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero { text-align: center; padding: 50px 20px 30px; }
+        
+        .profile-wrapper {
+            position: relative; width: 240px; height: 240px; margin: 0 auto 30px;
+        }
+        .profile-img {
+            width: 100%; height: 100%; object-fit: cover; border-radius: 50%;
+            border: 8px solid white;
+            box-shadow: 0 0 30px rgba(255, 51, 133, 0.3);
+            position: relative; z-index: 2;
+        }
+        .profile-glow {
+            position: absolute; top: -10px; left: -10px; right: -10px; bottom: -10px;
+            border-radius: 50%; background: radial-gradient(circle, var(--primary-glow), transparent 70%);
+            animation: pulseGlow 3s infinite; z-index: 1;
+        }
+        .crown-icon {
+            position: absolute; top: -45px; right: 20px; font-size: 4rem; color: var(--gold);
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.2)); z-index: 3;
+            animation: crownFloat 3s ease-in-out infinite;
+        }
+
+        .hero h1 {
+            font-size: 3rem; margin-bottom: 10px;
+            background: linear-gradient(45deg, var(--primary), #ff6b6b);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 4px rgba(255,51,133,0.1));
+        }
+        .hero h2 {
+            font-size: 1.2rem; color: var(--text-light); font-weight: 500;
+            margin-bottom: 25px;
+        }
+
+        /* Birthday Icons Row */
+        .bday-icons {
+            display: flex; justify-content: center; gap: 20px; margin-bottom: 30px;
+            font-size: 2rem; color: var(--primary);
+        }
+        .bday-icon { animation: bounce 2s infinite; }
+        .bday-icon:nth-child(2) { animation-delay: 0.2s; color: var(--gold); }
+        .bday-icon:nth-child(3) { animation-delay: 0.4s; }
+
+        /* --- BUTTONS --- */
+        .btn-group { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; }
+        .btn {
+            border: none; padding: 14px 30px; border-radius: 50px;
+            font-family: var(--font-main); font-weight: 600; font-size: 1rem;
+            cursor: pointer; display: flex; align-items: center; gap: 10px;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .btn-primary {
+            background: linear-gradient(45deg, var(--primary), #ff6b81);
+            color: white; box-shadow: 0 10px 25px rgba(255, 51, 133, 0.4);
+        }
+        .btn-primary:hover { transform: scale(1.05); box-shadow: 0 15px 35px rgba(255, 51, 133, 0.6); }
+        .btn-white { background: white; color: var(--primary); border: 2px solid transparent; }
+        .btn-white:hover { border-color: var(--primary); background: #fff5f8; }
+
+        /* --- GALLERY --- */
+        .gallery-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 15px;
+        }
+        .photo-card {
+            aspect-ratio: 1/1; border-radius: 15px; overflow: hidden;
+            border: 4px solid white; box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            cursor: pointer; position: relative;
+        }
+        .photo-card img {
+            width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s;
+        }
+        .photo-card:hover img { transform: scale(1.1); }
+
+        /* --- POEM --- */
+        .poem-box { text-align: center; font-size: 1.2rem; line-height: 2; position: relative; }
+        .poem-line { display: block; opacity: 0; transform: translateY(20px); }
+        .highlight { color: var(--primary); font-weight: 700; }
+
+        /* --- WISHES SECTION --- */
+        .wish-input-wrap {
+            display: flex; gap: 10px; background: white; padding: 5px;
+            border-radius: 50px; border: 2px solid #eee; margin-bottom: 20px;
+            transition: border-color 0.3s;
+        }
+        .wish-input-wrap:focus-within { border-color: var(--primary); box-shadow: 0 0 15px rgba(255,51,133,0.1); }
+        .wish-input {
+            flex: 1; border: none; outline: none; padding: 10px 20px;
+            font-family: var(--font-main); background: transparent; font-size: 1rem;
+        }
+        .wish-list { max-height: 400px; overflow-y: auto; padding-right: 5px; }
+        .wish-card {
+            background: white; padding: 15px; border-radius: 15px; margin-bottom: 12px;
+            display: flex; justify-content: space-between; align-items: center;
+            border-left: 4px solid var(--primary);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03); animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* --- AUDIO PLAYER (Visualizer Style) --- */
+        .music-bar {
+            position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+            width: 90%; max-width: 400px; background: rgba(255,255,255,0.95);
+            border-radius: 20px; padding: 12px 20px;
+            display: flex; align-items: center; justify-content: space-between;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15); z-index: 1000;
+            border: 1px solid rgba(255,255,255,1);
+        }
+        .play-btn {
+            width: 50px; height: 50px; border-radius: 50%; background: var(--primary);
+            color: white; border: none; font-size: 1.2rem; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 5px 15px rgba(255, 51, 133, 0.4);
+            animation: pulseGlow 2s infinite;
+        }
+        .wave-container {
+            display: flex; align-items: center; gap: 3px; height: 30px; flex: 1; margin: 0 20px;
+        }
+        .bar {
+            width: 4px; background: var(--primary-glow); border-radius: 2px;
+            height: 5px; transition: 0.2s;
+        }
+        .music-bar.playing .bar { animation: wave 1s ease-in-out infinite; }
+        .music-bar.playing .bar:nth-child(odd) { animation-duration: 0.8s; }
+        .music-bar.playing .bar:nth-child(2n) { animation-duration: 1.1s; }
+        .music-bar.playing .bar:nth-child(3n) { animation-duration: 1.3s; }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center; margin-top: 40px; padding: 20px;
+            font-size: 0.9rem; color: #666; background: rgba(255,255,255,0.5);
+            border-radius: 20px 20px 0 0;
+        }
+        .dev-credit {
+            font-weight: 700; color: var(--primary); letter-spacing: 0.5px;
+            display: inline-block; margin-top: 5px;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes crownFloat { 0%,100% { transform: translateY(0) rotate(15deg); } 50% { transform: translateY(-15px) rotate(10deg); } }
+        @keyframes pulseGlow { 0% { box-shadow: 0 0 0 0 rgba(255, 51, 133, 0.4); } 70% { box-shadow: 0 0 0 15px rgba(255, 51, 133, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 51, 133, 0); } }
+        @keyframes wave { 0%,100% { height: 5px; } 50% { height: 25px; background: var(--primary); } }
+        @keyframes popIn { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+        /* --- MODALS --- */
+        .modal {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95);
+            z-index: 5000; display: none; align-items: center; justify-content: center;
+        }
+        .modal img { max-width: 95%; max-height: 85vh; border-radius: 10px; box-shadow: 0 0 30px rgba(255,255,255,0.2); }
+        .close-modal { position: absolute; top: 20px; right: 20px; color: white; font-size: 2rem; cursor: pointer; }
+        
+        .toast {
+            position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+            background: white; color: var(--primary); padding: 12px 25px; border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2); z-index: 6000; font-weight: 600;
+            display: none; animation: slideDown 0.3s ease;
+        }
+        @keyframes slideDown { from { transform: translate(-50%, -50px); opacity: 0; } to { transform: translate(-50%, 0); opacity: 1; } }
+        
+        /* Helpers */
+        .hide-capture { display: none !important; } /* For screenshot */
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2.2rem; }
+            .btn { width: 100%; justify-content: center; }
+            .wave-container { margin: 0 10px; gap: 2px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating Background Elements (Injected by JS) -->
+    <div id="floating-container"></div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"><i class="fas fa-check-circle"></i> সফল হয়েছে!</div>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="modal">
+        <div class="close-modal" onclick="closeLightbox()">&times;</div>
+        <img id="lightbox-img" src="" alt="Zoomed Image">
+        <a id="download-btn" href="#" download class="btn btn-primary" style="position:absolute; bottom:20px;">ডাউনলোড</a>
+    </div>
+
+    <!-- Audio Player (Hidden Element) -->
+    <audio id="bg-audio" loop>
+        <!-- Source set by JS -->
+    </audio>
+
+    <!-- MAIN CONTENT -->
+    <div class="container" id="capture-area">
+        
+        <!-- Hero Section -->
+        <section class="hero gs-reveal">
+            <div class="profile-wrapper">
+                <i class="fas fa-crown crown-icon"></i>
+                <div class="profile-glow"></div>
+                <img src="" id="hero-img" class="profile-img" alt="Arsh">
+            </div>
+
+            <div class="bday-icons">
+                <i class="fas fa-birthday-cake bday-icon"></i>
+                <i class="fas fa-gift bday-icon"></i>
+                <i class="fas fa-star bday-icon"></i>
+            </div>
+
+            <h1>শুভ জন্মদিন, আরশ!</h1>
+            <h2>তোমার মামু’র পক্ষ থেকে অফুরন্ত ভালোবাসা ❤️</h2>
+
+            <div class="btn-group hide-on-screen">
+                <button class="btn btn-primary" onclick="triggerConfetti()">
+                    <i class="fas fa-magic"></i> সারপ্রাইজ
+                </button>
+                <button class="btn btn-white" onclick="scrollToWishes()">
+                    <i class="fas fa-pen-fancy"></i> উইশ করো
+                </button>
+                <button class="btn btn-white" onclick="downloadCard()">
+                    <i class="fas fa-download"></i> কার্ড সেভ
+                </button>
+                <button class="btn btn-white" onclick="sharePage()">
+                    <i class="fas fa-share-alt"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- Gallery -->
+        <section class="glass-card gs-reveal">
+            <h3 style="text-align:center; color:var(--primary); margin-bottom:20px;">স্মৃতির অ্যালবাম 📸</h3>
+            <div class="gallery-grid" id="gallery-container">
+                <!-- Images via JS -->
+            </div>
+        </section>
+
+        <!-- Poem -->
+        <section class="glass-card gs-reveal">
+            <div class="poem-box" id="poem-box">
+                <!-- Poem via JS -->
+            </div>
+        </section>
+
+        <!-- Wishes -->
+        <section class="glass-card gs-reveal" id="wishes-sec">
+            <h3 style="margin-bottom:15px;">শুভেচ্ছা বার্তা লেখো ✍️</h3>
+            <div class="wish-input-wrap hide-on-screen">
+                <input type="text" id="wish-input" class="wish-input" placeholder="এখানে লিখুন...">
+                <button onclick="addWish()" style="background:var(--primary); color:white; border:none; width:40px; height:40px; border-radius:50%; cursor:pointer;">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+            <div class="wish-list" id="wish-list">
+                <!-- Wishes via JS -->
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="hide-on-screen">
+            <p>ভালোবাসায় মোড়ানো একটি ছোট্ট উপহার ❤️</p>
+            <div class="dev-credit">
+                ওয়েবসাইট তৈরি ডিজাইনিং ডেভলপার তোমার মামু ফারুক
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Visualizer Music Player -->
+    <div class="music-bar hide-on-screen" id="music-bar">
+        <div style="font-size:0.8rem; font-weight:600; color:var(--text-light);">
+            🎶 জন্মদিনের গান
+        </div>
+        <div class="wave-container">
+            <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+            <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+            <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+        </div>
+        <button class="play-btn" onclick="toggleAudio()">
+            <i class="fas fa-play" id="play-icon"></i>
+        </button>
+    </div>
+
+    <script>
+        /* 
+         * ==========================================
+         * CONFIGURATION
+         * ==========================================
+         */
+        const CONFIG = {
+            audio: "https://files.catbox.moe/wxe401.mp3",
+            images: [
+                "https://i.ibb.co.com/6crJxGMy/2.jpg",
+                "https://i.ibb.co.com/xqs4x43h/image.png"
+            ],
+            poem: [
+                "আজ তোমার জন্মদিন,",
+                "অথচ আজকের জন্য তোমাকে উপহার হিসাবে আমি পেয়েছি।",
+                "তোমার প্রতিটি দিন হাসিতে ভরে থাক এই কামনা করি,",
+                "আর হাসি ও আনন্দে সাজানো থাক তোমার আগামী দিন গুলো।",
+                "শুভ জন্মদিন।"
+            ]
+        };
+
+        /* 
+         * ==========================================
+         * INITIALIZATION
+         * ==========================================
+         */
+        window.addEventListener('load', () => {
+            initContent();
+            createFloatingElements();
+            initAnimations();
+            loadWishes();
+        });
+
+        function initContent() {
+            // Hero Image
+            document.getElementById('hero-img').src = CONFIG.images[0];
+            
+            // Audio Source
+            document.getElementById('bg-audio').src = CONFIG.audio;
+
+            // Gallery
+            const gallery = document.getElementById('gallery-container');
+            CONFIG.images.forEach(url => {
+                const div = document.createElement('div');
+                div.className = 'photo-card';
+                div.innerHTML = `<img src="${url}" alt="Arsh">`;
+                div.onclick = () => openLightbox(url);
+                gallery.appendChild(div);
+            });
+
+            // Poem
+            const pBox = document.getElementById('poem-box');
+            CONFIG.poem.forEach((line, i) => {
+                const span = document.createElement('span');
+                span.className = 'poem-line';
+                // Highlight last line
+                if(i === CONFIG.poem.length - 1) span.classList.add('highlight');
+                span.innerHTML = line;
+                pBox.appendChild(span);
+            });
+        }
+
+        /* 
+         * ==========================================
+         * FLOATING BACKGROUND ANIMATION
+         * ==========================================
+         */
+        function createFloatingElements() {
+            const container = document.getElementById('floating-container');
+            const icons = ['🎈', '❤️', '✨', '🎁', '🍰'];
+            
+            // Create 15 floating items
+            for(let i=0; i<15; i++) {
+                const el = document.createElement('div');
+                el.className = 'float-item';
+                el.innerText = icons[Math.floor(Math.random() * icons.length)];
+                
+                // Random positioning
+                el.style.left = Math.random() * 100 + '%';
+                el.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                el.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                el.style.animationDelay = (Math.random() * 5) + 's';
+                
+                container.appendChild(el);
+            }
+        }
+
+        /* 
+         * ==========================================
+         * GSAP ANIMATIONS
+         * ==========================================
+         */
+        function initAnimations() {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Hero Entrance
+            gsap.from(".hero > *", {
+                y: 50, opacity: 0, duration: 1, stagger: 0.1, ease: "back.out(1.7)"
+            });
+
+            // Card Reveal
+            gsap.utils.toArray('.gs-reveal').forEach(el => {
+                gsap.from(el, {
+                    y: 50, opacity: 0, duration: 0.8,
+                    scrollTrigger: { trigger: el, start: "top 85%" }
+                });
+            });
+
+            // Poem Lines
+            gsap.to(".poem-line", {
+                y: 0, opacity: 1, duration: 0.8, stagger: 1,
+                scrollTrigger: { trigger: "#poem-box", start: "top 70%" }
+            });
+        }
+
+        /* 
+         * ==========================================
+         * AUDIO PLAYER LOGIC
+         * ==========================================
+         */
+        const audio = document.getElementById('bg-audio');
+        const playIcon = document.getElementById('play-icon');
+        const musicBar = document.getElementById('music-bar');
+        let isPlaying = false;
+
+        function toggleAudio() {
+            if(isPlaying) {
+                audio.pause();
+                playIcon.className = "fas fa-play";
+                musicBar.classList.remove('playing');
+            } else {
+                audio.play().catch(() => alert("দয়া করে স্ক্রিনে ট্যাপ করুন গান বাজানোর জন্য"));
+                playIcon.className = "fas fa-pause";
+                musicBar.classList.add('playing');
+                // Trigger confetti on play
+                triggerConfetti();
+            }
+            isPlaying = !isPlaying;
+        }
+
+        /* 
+         * ==========================================
+         * WISHES & LOCAL STORAGE
+         * ==========================================
+         */
+        function loadWishes() {
+            const list = document.getElementById('wish-list');
+            const wishes = JSON.parse(localStorage.getItem('arsh_bday_wishes_v3') || '[]');
+            
+            if(wishes.length === 0) {
+                renderWish("শুভ জন্মদিন মামু! ❤️");
+                renderWish("অনেক অনেক দোয়া ও ভালোবাসা 🎉");
+            } else {
+                wishes.forEach(w => renderWish(w));
+            }
+        }
+
+        function addWish() {
+            const input = document.getElementById('wish-input');
+            const text = input.value.trim();
+            if(!text) return;
+
+            const wishes = JSON.parse(localStorage.getItem('arsh_bday_wishes_v3') || '[]');
+            wishes.unshift(text);
+            localStorage.setItem('arsh_bday_wishes_v3', JSON.stringify(wishes));
+
+            renderWish(text, true);
+            input.value = '';
+            
+            // Pop effect
+            triggerConfetti();
+            showToast("ধন্যবাদ! উইশ যোগ হয়েছে ❤️");
+        }
+
+        function renderWish(text, isNew = false) {
+            const list = document.getElementById('wish-list');
+            const div = document.createElement('div');
+            div.className = 'wish-card';
+            div.innerHTML = `<span style="font-size:0.95rem; color:#444;">${text}</span> <i class="fas fa-heart" style="color:var(--primary);"></i>`;
+            
+            if(isNew) list.insertBefore(div, list.firstChild);
+            else list.appendChild(div);
+        }
+
+        function scrollToWishes() {
+            document.getElementById('wishes-sec').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        /* 
+         * ==========================================
+         * EXTRAS (Confetti, Share, Download)
+         * ==========================================
+         */
+        function triggerConfetti() {
+            const count = 200;
+            const defaults = { origin: { y: 0.7 } };
+
+            function fire(particleRatio, opts) {
+                confetti(Object.assign({}, defaults, opts, {
+                    particleCount: Math.floor(count * particleRatio)
+                }));
+            }
+
+            fire(0.25, { spread: 26, startVelocity: 55 });
+            fire(0.2, { spread: 60 });
+            fire(0.35, { spread: 100, decay: 0.91, scalar: 0.8 });
+            fire(0.1, { spread: 120, startVelocity: 25, decay: 0.92, scalar: 1.2 });
+            fire(0.1, { spread: 120, startVelocity: 45 });
+        }
+
+        function openLightbox(url) {
+            document.getElementById('lightbox-img').src = url;
+            document.getElementById('download-btn').href = url;
+            document.getElementById('lightbox').style.display = 'flex';
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox').style.display = 'none';
+        }
+
+        async function sharePage() {
+            if(navigator.share) {
+                try {
+                    await navigator.share({
+                        title: 'শুভ জন্মদিন, আরশ! 🎉',
+                        text: 'আরশের জন্য মামুর ভালোবাসায় ভরা জন্মদিনের সারপ্রাইজ 🎉❤️',
+                        url: window.location.href
+                    });
+                } catch(err) {}
+            } else {
+                navigator.clipboard.writeText(window.location.href);
+                showToast("লিংক কপি হয়েছে!");
+            }
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.innerHTML = `<i class="fas fa-check-circle"></i> ${msg}`;
+            t.style.display = 'block';
+            setTimeout(() => t.style.display = 'none', 3000);
+        }
+
+        function downloadCard() {
+            const captureArea = document.getElementById('capture-area');
+            const hiddenEls = document.querySelectorAll('.hide-on-screen');
+            
+            // Hide buttons temporarily
+            hiddenEls.forEach(el => el.classList.add('hide-capture'));
+            
+            // Adjust BG for screenshot
+            const oldBg = captureArea.style.background;
+            captureArea.style.background = "#fff5f8";
+
+            html2canvas(captureArea, { scale: 2 }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = 'Happy_Birthday_Arsh.png';
+                link.href = canvas.toDataURL();
+                link.click();
+                
+                // Restore
+                hiddenEls.forEach(el => el.classList.remove('hide-capture'));
+                captureArea.style.background = oldBg;
+                showToast("কার্ড ডাউনলোড হয়েছে!");
+            });
+        }
+    </script>
+</body>
+</html>
